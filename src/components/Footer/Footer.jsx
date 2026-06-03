@@ -22,8 +22,8 @@ const Footer = () => (
           <p className="addr-line">திருப்பூர், தமிழ்நாடு - 641603</p>
           <div className="addr-contacts">
             <a href="tel:+918428933666" className="footer-contact-link">+91-8428933666</a>
-            <a href="mailto:sanjais006@gmail.com" className="footer-contact-link">
-              sanjais006@gmail.com
+            <a href="mailto:Vastuastro666@gmail.com" className="footer-contact-link">
+              Vastuastro666@gmail.com
             </a>
           </div>
         </address>
