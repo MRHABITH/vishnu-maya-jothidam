@@ -4,28 +4,28 @@ import './WhyChooseUs.css';
 const REASONS = [
   {
     id: 1,
-    title: 'Traditional & Authentic Methods',
-    desc: 'Rooted in centuries-old Vedic wisdom passed through generations of trusted astrologers.',
+    title: 'பாரம்பரிய மற்றும் உண்மையான முறைகள்',
+    desc: 'நம்பகமான ஜோதிடர்களின் தலைமுறைகள் வழியாக வந்த பல நூற்றாண்டுகள் பழமையான வேத ஞானத்தை அடிப்படையாகக் கொண்டது.',
   },
   {
     id: 2,
-    title: 'Spiritual Remedies with Guidance from Vishnumaya Swami',
-    desc: 'Sacred remedies and divine blessings channelled through the power of Vishnumaya Deva.',
+    title: 'விஷ்ணுமாயா சுவாமியின் வழிகாட்டுதலுடன் ஆன்மீக பரிகாரங்கள்',
+    desc: 'விஷ்ணுமாயா தேவரின் சக்தியால் வழங்கப்படும் புனிதமான பரிகாரங்கள் மற்றும் தெய்வீக ஆசீர்வாதங்கள்.',
   },
   {
     id: 3,
-    title: 'Decades of Experience in Vedic & Kerala Tantric Astrology',
-    desc: 'Deep mastery of Jyotish, Prasanam, and Kerala Tantric traditions refined over decades.',
+    title: 'வேத மற்றும் கேரள தாந்த்ரீக ஜோதிடத்தில் பல தசாப்த கால அனுபவம்',
+    desc: 'பல தசாப்தங்களாக ஜோதிடம், பிரசன்னம் மற்றும் கேரள தாந்த்ரீக மரபுகளில் ஆழ்ந்த தேர்ச்சி.',
   },
   {
     id: 4,
-    title: 'Personalized Attention and Confidential Consultations',
-    desc: 'Every reading is unique. Your details stay completely private — always.',
+    title: 'தனிப்பட்ட கவனம் மற்றும் ரகசிய ஆலோசனைகள்',
+    desc: 'ஒவ்வொரு ஜோதிட பலனும் தனித்துவமானது. உங்கள் விவரங்கள் எப்போதும் முற்றிலும் ரகசியமாக வைக்கப்படும்.',
   },
   {
     id: 5,
-    title: 'In-Person & Phone Appointments Available',
-    desc: 'Consult from anywhere in the world via phone, or visit us in person for a deeper session.',
+    title: 'நேரிலும் மற்றும் தொலைபேசி மூலமாகவும் ஆலோசனைகள்',
+    desc: 'தொலைபேசி மூலம் உலகின் எந்த இடத்திலிருந்தும் ஆலோசிக்கலாம் அல்லது நேரில் வந்து சந்திக்கலாம்.',
   },
 ];
 
@@ -40,8 +40,8 @@ function CompassMandala({ index }) {
     >
       <defs>
         <radialGradient id={`mg${index}`} cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#c9a84c" stopOpacity="0.15" />
-          <stop offset="100%" stopColor="#c9a84c" stopOpacity="0" />
+          <stop offset="0%" stopColor="#f5b60b" stopOpacity="0.15" />
+          <stop offset="100%" stopColor="#f5b60b" stopOpacity="0" />
         </radialGradient>
       </defs>
 
@@ -50,7 +50,7 @@ function CompassMandala({ index }) {
 
       {/* Outer orbit ring */}
       <ellipse cx="80" cy="80" rx="72" ry="38" fill="none"
-        stroke="#c9a84c" strokeWidth="0.8" strokeOpacity="0.5"
+        stroke="#d32f2f" strokeWidth="0.8" strokeOpacity="0.5"
         className="orbit-ring" />
 
       {/* Outer orbit dots */}
@@ -58,12 +58,12 @@ function CompassMandala({ index }) {
         const r = (a * Math.PI) / 180;
         const x = 80 + 72 * Math.cos(r);
         const y = 80 + 38 * Math.sin(r);
-        return <circle key={a} cx={x} cy={y} r="3" fill="#c9a84c" fillOpacity="0.8" />;
+        return <circle key={a} cx={x} cy={y} r="3" fill="#d32f2f" fillOpacity="0.8" />;
       })}
 
       {/* Inner orbit ring */}
       <ellipse cx="80" cy="80" rx="52" ry="27" fill="none"
-        stroke="#c9a84c" strokeWidth="0.6" strokeOpacity="0.35"
+        stroke="#d32f2f" strokeWidth="0.6" strokeOpacity="0.35"
         className="orbit-ring-inner" />
 
       {/* 8-point compass star (outer) */}
@@ -75,7 +75,7 @@ function CompassMandala({ index }) {
           const y2 = 80 + long * Math.sin(r);
           return (
             <line key={a} x1="80" y1="80" x2={x2} y2={y2}
-              stroke="#c9a84c" strokeWidth={a % 90 === 0 ? 1.4 : 0.7}
+              stroke="#d32f2f" strokeWidth={a % 90 === 0 ? 1.4 : 0.7}
               strokeOpacity="0.85" />
           );
         })}
@@ -87,7 +87,7 @@ function CompassMandala({ index }) {
           return (
             <polygon key={a}
               points={`${tx},${ty - 5} ${tx + 3},${ty} ${tx},${ty + 5} ${tx - 3},${ty}`}
-              fill="#c9a84c" fillOpacity="0.9"
+              fill="#d32f2f" fillOpacity="0.9"
               transform={`rotate(${a}, ${tx}, ${ty})`}
             />
           );
@@ -95,10 +95,10 @@ function CompassMandala({ index }) {
       </g>
 
       {/* Centre rings */}
-      <circle cx="80" cy="80" r="18" fill="none" stroke="#c9a84c" strokeWidth="0.9" strokeOpacity="0.6" />
-      <circle cx="80" cy="80" r="11" fill="none" stroke="#c9a84c" strokeWidth="0.6" strokeOpacity="0.4" />
+      <circle cx="80" cy="80" r="18" fill="none" stroke="#d32f2f" strokeWidth="0.9" strokeOpacity="0.6" />
+      <circle cx="80" cy="80" r="11" fill="none" stroke="#d32f2f" strokeWidth="0.6" strokeOpacity="0.4" />
       {/* Centre dot */}
-      <circle cx="80" cy="80" r="4" fill="#c9a84c" fillOpacity="0.95" />
+      <circle cx="80" cy="80" r="4" fill="#d32f2f" fillOpacity="0.95" />
 
       {/* Tick marks around centre ring */}
       {Array.from({ length: 24 }, (_, i) => {
@@ -108,7 +108,7 @@ function CompassMandala({ index }) {
           <line key={i}
             x1={80 + r1 * Math.cos(a)} y1={80 + r1 * Math.sin(a)}
             x2={80 + r2 * Math.cos(a)} y2={80 + r2 * Math.sin(a)}
-            stroke="#c9a84c" strokeWidth="0.6" strokeOpacity="0.5" />
+            stroke="#d32f2f" strokeWidth="0.6" strokeOpacity="0.5" />
         );
       })}
     </svg>
@@ -144,7 +144,7 @@ function StarCanvas() {
         const a = 0.3 + 0.7 * Math.abs(Math.sin(t * s.speed + s.phase));
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(240,208,128,${a})`;
+        ctx.fillStyle = `rgba(245, 182, 11, ${a * 0.4})`;
         ctx.fill();
       });
       frame = requestAnimationFrame(draw);
@@ -163,7 +163,7 @@ const WhyChooseUs = () => (
     <div className="wcu-inner">
       {/* Header */}
       <div className="wcu-header reveal">
-        <h2 className="wcu-title">Why Choose Us</h2>
+        <h2 className="wcu-title">எங்களை ஏன் தேர்வு செய்ய வேண்டும்</h2>
         <div className="wcu-ornament">
           <span className="orn-line" />
           <span className="orn-symbol">❋</span>
@@ -183,8 +183,10 @@ const WhyChooseUs = () => (
             <div className="wcu-mandala-wrap">
               <CompassMandala index={r.id} />
             </div>
-            <h3 className="wcu-card-title">{r.title}</h3>
-            <p className="wcu-card-desc">{r.desc}</p>
+            <div className="wcu-card-content">
+              <h3 className="wcu-card-title">{r.title}</h3>
+              <p className="wcu-card-desc">{r.desc}</p>
+            </div>
           </div>
         ))}
       </div>

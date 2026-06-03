@@ -46,7 +46,7 @@ function App() {
         const alpha = 0.4 + 0.6 * Math.abs(Math.sin(t * s.speed + s.phase));
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(240,208,128,${alpha})`;
+        ctx.fillStyle = `rgba(245, 182, 11, ${alpha * 0.4})`; // Subtle yellow dots
         ctx.fill();
       });
       animationFrameId = requestAnimationFrame(draw);

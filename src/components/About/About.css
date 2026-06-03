@@ -44,7 +44,7 @@
   transform: translate(-50%, -50%);
   width: 50%;
   height: 50%;
-  background: radial-gradient(circle, rgba(201,168,76,0.3) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(245, 182, 11, 0.2) 0%, transparent 70%);
   filter: blur(20px);
   z-index: -1;
   animation: pulse-glow 4s ease-in-out infinite;
@@ -55,14 +55,14 @@
   gap: 2.5rem;
   margin-top: 2.5rem;
   padding-top: 2rem;
-  border-top: 1px solid rgba(201, 168, 76, 0.2);
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
 }
 
 .stat-num {
   display: block;
   font-size: 2.2rem;
   font-weight: 700;
-  color: var(--gold-light);
+  color: #d32f2f;
   line-height: 1.1;
   margin-bottom: 0.3rem;
 }

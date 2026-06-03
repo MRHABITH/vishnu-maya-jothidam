@@ -6,16 +6,17 @@
   width: 100%;
   height: var(--nav-height);
   z-index: 1000;
-  background: rgba(13, 10, 30, 0.75);
+  background: rgba(255, 255, 255, 0.4);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid rgba(201, 168, 76, 0.25);
-  transition: background 0.4s ease, box-shadow 0.4s ease;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  transition: background 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
 }
 
 .navbar.scrolled {
-  background: rgba(13, 10, 30, 0.97);
-  box-shadow: 0 4px 32px rgba(201, 168, 76, 0.12);
+  background: #ffffff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  border-bottom-color: transparent;
 }
 
 /* ---------- Inner Container ---------- */
@@ -38,11 +39,12 @@
   flex-shrink: 0;
 }
 
-.brand-icon {
-  font-size: 1.6rem;
-  line-height: 1;
-  filter: drop-shadow(0 0 8px rgba(250, 183, 1, 0.6));
-  animation: pulse-glow 3s ease-in-out infinite;
+.navbar-logo-img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .brand-name {
@@ -50,7 +52,7 @@
   font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: 0.06em;
-  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-dark) 100%);
+  background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 50%, var(--yellow) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -80,7 +82,7 @@
   font-size: 0.9rem;
   font-weight: 500;
   letter-spacing: 0.08em;
-  color: var(--text-muted);
+  color: var(--text-primary, #2d1f11);
   text-decoration: none;
   padding: 0.5rem 1rem;
   border-radius: 6px;
@@ -105,8 +107,8 @@
 
 .nav-link:hover,
 .nav-link.active {
-  color: var(--gold-light);
-  background: rgba(201, 168, 76, 0.07);
+  color: var(--gold-dark);
+  background: rgba(211, 47, 47, 0.05);
 }
 
 .nav-link:hover::after,
@@ -116,7 +118,7 @@
 
 /* ---------- Contact Us — Special Button ---------- */
 .nav-link.contact-btn {
-  color: var(--deep);
+  color: #ffffff;
   background: linear-gradient(135deg, var(--gold-light), var(--gold));
   border-radius: 30px;
   padding: 0.45rem 1.2rem;
@@ -130,7 +132,7 @@
 }
 
 .nav-link.contact-btn:hover {
-  color: var(--deep);
+  color: #ffffff;
   background: linear-gradient(135deg, var(--gold-light), var(--gold));
   transform: translateY(-2px);
   box-shadow: 0 6px 24px rgba(201, 168, 76, 0.55);
@@ -176,16 +178,16 @@
     display: flex;
   }
 
-  /* Force gold color on hamburger bars */
+  /* Force gold/red color on hamburger bars */
   .hamburger span {
-    background: #f5b60b !important;
-    background-color: #f5b60b !important;
+    background: #d32f2f !important;
+    background-color: #d32f2f !important;
   }
 
   /* Force brand gradient text on mobile webkit */
   .brand-name {
-    color: #f5b60b;
-    background: linear-gradient(135deg, #fcb502 0%, #f5b60b 50%, #c9a84c 100%);
+    color: #d32f2f;
+    background: linear-gradient(135deg, #f44336 0%, #d32f2f 50%, #f5b60b 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -200,10 +202,10 @@
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    /* Solid dark background — critical for visibility */
-    background: rgba(8, 6, 22, 0.98);
-    border-top: 1px solid rgba(201, 168, 76, 0.25);
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+    /* Solid light background — critical for visibility */
+    background: rgba(255, 255, 255, 0.98);
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
     padding: 0.5rem 1.5rem 1.5rem;
     z-index: 999;
     /* Hidden state */
@@ -228,14 +230,14 @@
   .nav-link {
     font-size: 1rem;
     padding: 0.85rem 0.5rem;
-    border-bottom: 1px solid rgba(201, 168, 76, 0.1);
-    color: #c8b89a;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    color: #2d1f11;
   }
 
   .nav-link:hover,
   .nav-link.active {
-    color: #fcb502;
-    background: rgba(201, 168, 76, 0.07);
+    color: #b71c1c;
+    background: rgba(211, 47, 47, 0.05);
     border-radius: 6px;
   }
 
@@ -243,7 +245,7 @@
     margin-top: 0.75rem;
     text-align: center;
     border-bottom: none;
-    color: #0d0a1e;
+    color: #ffffff;
     border-radius: 30px;
   }
 }

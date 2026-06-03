@@ -1,6 +1,6 @@
 import './Contact.css';
 
-const WA_NUMBER = '918428855999';
+const WA_NUMBER = '918428933666';
 
 const Contact = () => {
   const handleSubmit = (e) => {
@@ -8,7 +8,7 @@ const Contact = () => {
     const name    = e.target.cname.value.trim();
     const phone   = e.target.cphone.value.trim();
     const message = e.target.cmessage.value.trim();
-    const text = `Hello Vishnumaya Jyothisham 🙏\n\nName: ${name}\nPhone: ${phone}\nMessage: ${message}`;
+    const text = `வணக்கம் ஸ்ரீ ஜோதிடம் 🙏\n\nபெயர்: ${name}\nதொலைபேசி: ${phone}\nசெய்தி: ${message}`;
     window.open(
       `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`,
       '_blank'
@@ -29,7 +29,7 @@ const Contact = () => {
           <div className="cv-content">
             {/* Decorative gold star */}
             <svg className="cv-star" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <g fill="none" stroke="#c9a84c" strokeWidth="1.2" strokeOpacity="0.85">
+              <g fill="none" stroke="#d32f2f" strokeWidth="1.2" strokeOpacity="0.85">
                 {[0,45,90,135,180,225,270,315].map(a => {
                   const r = (a * Math.PI) / 180;
                   const len = a % 90 === 0 ? 40 : 26;
@@ -38,30 +38,32 @@ const Contact = () => {
                 <circle cx="50" cy="50" r="48" strokeOpacity="0.4" />
                 <circle cx="50" cy="50" r="35" strokeOpacity="0.25" strokeDasharray="3 3" />
                 <circle cx="50" cy="50" r="8" strokeOpacity="0.6" />
-                <circle cx="50" cy="50" r="3" fill="#c9a84c" stroke="none" />
+                <circle cx="50" cy="50" r="3" fill="#d32f2f" stroke="none" />
               </g>
             </svg>
 
-            <span className="cv-eyebrow">✦ Consult the Stars ✦</span>
+            <span className="cv-eyebrow">✦ நட்சத்திரங்களை அணுகுங்கள் ✦</span>
             <h2 className="cv-heading">
-              Your Destiny<br />Awaits a<br />
-              <span className="cv-gold">Reading</span>
+              உங்கள் எதிர்காலம்<br />உங்கள்<br />
+              <span className="cv-gold">ஜாதகத்தில்</span>
             </h2>
             <p className="cv-tagline">
-              Every chart holds a story let us help you<br />
-              unlock yours with authentic Vedic wisdom.
+              ஒவ்வொரு ஜாதகத்திலும் ஒரு கதை உண்டு, உண்மையான வேத ஜோதிடத்தின் மூலம் உங்களின் கதையைத் தெரிந்துகொள்ள நாங்கள் உதவுகிறோம்.
             </p>
 
             {/* Quick contact badges */}
             <div className="cv-badges">
-              <a href="tel:+918428855999" className="cv-badge">
-                <span className="cv-badge-icon"></span>+91 84288 55999
+              <a href="tel:+918428933666" className="cv-badge">
+                <span className="cv-badge-icon"></span>+91 84289 33666
               </a>
               <a href="mailto:sanjais006@gmail.com" className="cv-badge">
                 <span className="cv-badge-icon"></span>sanjais006@gmail.com
               </a>
               <div className="cv-badge cv-badge--loc">
-                <span className="cv-badge-icon"></span>Salem, Tamil Nadu
+                <span className="cv-badge-icon"></span>கோயம்புத்தூர், தமிழ்நாடு - 641001
+              </div>
+              <div className="cv-badge cv-badge--loc">
+                <span className="cv-badge-icon"></span>திருப்பூர், தமிழ்நாடு - 641603
               </div>
             </div>
           </div>
@@ -70,31 +72,30 @@ const Contact = () => {
         {/* ══ RIGHT PANEL — Form ══ */}
         <div className="contact-form-panel">
           <div className="cfp-header">
-            <p className="section-tag" style={{marginBottom:'0.6rem'}}>Get In Touch</p>
-            <h2 className="cfp-title">Contact Us</h2>
+            <p className="section-tag" style={{marginBottom:'0.6rem'}}>தொடர்பு கொள்ள</p>
+            <h2 className="cfp-title">எங்களை தொடர்பு கொள்ள</h2>
             <p className="cfp-sub">
-              Share your details and we'll reach out to schedule<br />
-              your personal consultation.
+              உங்கள் விவரங்களை பகிரவும், உங்களின் ஜோதிட ஆலோசனைக்கான நேரத்தை நாங்கள் ஒதுக்குவோம்.
             </p>
           </div>
 
           <form className="contact-form" onSubmit={handleSubmit} noValidate>
             <div className="form-group">
               <input type="text" id="cname" name="cname" placeholder=" " required />
-              <label htmlFor="cname">Full Name</label>
+              <label htmlFor="cname">முழு பெயர்</label>
             </div>
             <div className="form-group">
               <input type="tel" id="cphone" name="cphone" placeholder=" " required />
-              <label htmlFor="cphone">Phone Number</label>
+              <label htmlFor="cphone">தொலைபேசி எண்</label>
             </div>
             <div className="form-group">
               <textarea id="cmessage" name="cmessage" rows="4" placeholder=" " required></textarea>
-              <label htmlFor="cmessage">Your Message / Inquiry</label>
+              <label htmlFor="cmessage">உங்கள் செய்தி / கேள்வி</label>
             </div>
 
             {/* Primary submit */}
             <button type="submit" className="submit-btn">
-              Send Message
+              செய்தி அனுப்புக
             </button>
 
           </form>

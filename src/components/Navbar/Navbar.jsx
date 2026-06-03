@@ -30,8 +30,8 @@ const Navbar = () => {
         
         {/* LEFT: Brand Name */}
         <a href="#home" className="navbar-brand" id="brand-logo" aria-label="Vishnu Maya Jothidam Home" onClick={closeMobileMenu}>
-          <span className="brand-icon"></span>
-          <span className="brand-name">Sri Jothidam</span>
+          <img src="/logo.png" alt="Sri Jothidam Logo" className="navbar-logo-img" />
+          <span className="brand-name">ஸ்ரீ ஜோதிடம்</span>
         </a>
 
         {/* Hamburger (mobile) */}
@@ -50,16 +50,16 @@ const Navbar = () => {
         {/* RIGHT: Nav Links */}
         <ul className={`navbar-nav ${isMobileMenuOpen ? 'open' : ''}`} id="nav-menu" role="list">
           <li className="nav-item">
-            <a href="#home" className={`nav-link ${activeSection === 'home' || !activeSection ? 'active' : ''}`} onClick={closeMobileMenu}>Home</a>
+            <a href="#home" className={`nav-link ${activeSection === 'home' || !activeSection ? 'active' : ''}`} onClick={closeMobileMenu}>முகப்பு</a>
           </li>
           <li className="nav-item">
-            <a href="#services" className={`nav-link ${activeSection === 'services' ? 'active' : ''}`} onClick={closeMobileMenu}>Services</a>
+            <a href="#services" className={`nav-link ${activeSection === 'services' ? 'active' : ''}`} onClick={closeMobileMenu}>சேவைகள்</a>
           </li>
           <li className="nav-item">
-            <a href="#about" className={`nav-link ${activeSection === 'about' ? 'active' : ''}`} onClick={closeMobileMenu}>About</a>
+            <a href="#about" className={`nav-link ${activeSection === 'about' ? 'active' : ''}`} onClick={closeMobileMenu}>எங்களை பற்றி</a>
           </li>
           <li className="nav-item">
-            <a href="#contact" className={`nav-link contact-btn ${activeSection === 'contact' ? 'active' : ''}`} onClick={closeMobileMenu}>Contact Us</a>
+            <a href="#contact" className={`nav-link contact-btn ${activeSection === 'contact' ? 'active' : ''}`} onClick={closeMobileMenu}>தொடர்பு கொள்ள</a>
           </li>
         </ul>
 

@@ -36,7 +36,7 @@
   font-family: 'DM Sans', sans-serif;
   font-size: clamp(1.8rem, 3.5vw, 2.8rem);
   font-weight: 700;
-  background: linear-gradient(135deg, #f7b502 0%, #eea81c 50%, #ffd000 100%);
+  background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 50%, #f5b60b 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -57,12 +57,12 @@
   display: block;
   width: 120px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, #c9a84c 40%, #a07828 80%, transparent);
+  background: linear-gradient(90deg, transparent, #d32f2f 40%, #b71c1c 80%, transparent);
 }
 
 .orn-symbol {
   font-size: 1.1rem;
-  color: #c9a84c;
+  color: #d32f2f;
   animation: ornSpin 8s linear infinite;
   display: inline-block;
 }
@@ -89,7 +89,8 @@
   gap: 1rem;
   padding: 1.6rem 1rem;
   border-radius: 14px;
-  border: 1px solid rgba(201, 168, 76, 0.0);
+  border: none;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
   transition:
     border-color 0.35s ease,
     background 0.35s ease,
@@ -98,9 +99,9 @@
 }
 
 .wcu-card:hover {
-  border-color: rgba(201, 168, 76, 0.22);
-  background: rgba(201, 168, 76, 0.04);
+  background: rgba(245, 182, 11, 0.04);
   transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(211, 47, 47, 0.08);
 }
 
 /* ── Mandala wrapper ── */
@@ -108,12 +109,12 @@
   width: 140px;
   height: 140px;
   position: relative;
-  filter: drop-shadow(0 0 14px rgba(201, 168, 76, 0.25));
+  filter: drop-shadow(0 0 14px rgba(245, 182, 11, 0.25));
   transition: filter 0.35s ease;
 }
 
 .wcu-card:hover .wcu-mandala-wrap {
-  filter: drop-shadow(0 0 28px rgba(201, 168, 76, 0.55));
+  filter: drop-shadow(0 0 28px rgba(211, 47, 47, 0.35));
 }
 
 .mandala-svg {
@@ -164,11 +165,17 @@
 }
 
 /* ── Text ── */
+.wcu-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
 .wcu-card-title {
   font-family: 'DM Sans', sans-serif;
   font-size: 0.95rem;
   font-weight: 600;
-  color: #c9a84c;
+  color: #b71c1c;
   line-height: 1.45;
   letter-spacing: 0.02em;
 }
@@ -176,7 +183,7 @@
 .wcu-card-desc {
   font-family: 'DM Sans', sans-serif;
   font-size: 0.8rem;
-  color: rgba(210, 195, 160, 0.7);
+  color: var(--text-muted);
   line-height: 1.65;
   max-height: 0;
   overflow: hidden;
@@ -195,7 +202,7 @@
   display: block;
   height: 1px;
   width: 0;
-  background: linear-gradient(90deg, transparent, #c9a84c, transparent);
+  background: linear-gradient(90deg, transparent, #d32f2f, transparent);
   margin-top: auto;
   transition: width 0.4s ease;
 }

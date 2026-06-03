@@ -2,28 +2,49 @@
 .hero {
   position: relative;
   z-index: 1;
-  min-height: calc(100vh - var(--nav-height));
+  min-height: 85vh;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 3rem;
-  padding: 4rem 6rem;
+  padding: 5.5rem 6rem 2rem;
+  overflow-x: clip;
+}
+
+.hero-video-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  opacity: 0.28;
+  pointer-events: none;
 }
 
 /* ──────────────── LEFT PANEL ──────────────── */
 .hero-left {
-  flex: 1.2;
+  flex: 1.5;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 1.5rem;
+  position: relative;
+}
+
+.wheel-container {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .zodiac-svg {
-  width: 100%;
-  max-width: 500px;
+  width: 580px;
+  max-width: 100%;
   height: auto;
-  filter: drop-shadow(0 0 24px rgb(218, 204, 10));
+  filter: drop-shadow(0 0 24px rgba(245, 182, 11, 0.2));
 }
 
 /* Outer ring rotates clockwise */
@@ -56,11 +77,15 @@
 
 /* ── Active sign badge below wheel ── */
 .active-badge {
+  position: absolute;
+  top: -1.5rem;
+  left: -4rem;
+  z-index: 10;
   display: flex;
   align-items: center;
   gap: 1rem;
-  background: rgba(201, 168, 76, 0.08);
-  border: 1px solid rgba(201, 168, 76, 0.25);
+  background: rgba(245, 182, 11, 0.08);
+  border: 1px solid rgba(245, 182, 11, 0.25);
   border-radius: 40px;
   padding: 0.6rem 1.4rem;
   backdrop-filter: blur(8px);
@@ -71,6 +96,7 @@
   opacity: 0;
   transform: translateY(6px);
 }
+
 .active-badge.fade-in {
   opacity: 1;
   transform: translateY(0);
@@ -89,7 +115,7 @@
 .badge-info strong {
   font-size: 0.95rem;
   font-weight: 600;
-  color: var(--gold-light);
+  color: var(--gold-dark);
 }
 
 .badge-info span {
@@ -100,6 +126,7 @@
 /* ──────────────── RIGHT PANEL ──────────────── */
 .hero-right {
   flex: 1;
+  min-width: 320px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -110,7 +137,7 @@
   font-size: 0.8rem;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: var(--gold-light);
+  color: var(--gold-dark);
   margin-bottom: 1.4rem;
   opacity: 0;
   animation: fadeUp 0.8s 0.4s forwards;
@@ -120,11 +147,12 @@
   font-size: clamp(2.4rem, 5vw, 4rem);
   font-weight: 700;
   line-height: 1.1;
-  background: linear-gradient(135deg, #f7b502 0%, #eea81c 50%, #ffd000 100%);
+  background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 50%, var(--yellow) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
   margin-bottom: 1.6rem;
+  padding: 0.15rem 0.1rem;
   opacity: 0;
   animation: fadeUp 0.9s 0.6s forwards;
 }
@@ -145,12 +173,12 @@
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #1a0f05;
-  background: linear-gradient(135deg, #c9a84c, #8a6020);
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
   padding: 0.9rem 2.6rem;
   border-radius: 40px;
   text-decoration: none;
-  box-shadow: 0 4px 28px rgba(138, 96, 32, 0.45);
+  box-shadow: 0 4px 28px rgba(211, 47, 47, 0.25);
   transition: transform 0.25s ease, box-shadow 0.3s ease;
   opacity: 0;
   animation: fadeUp 0.9s 1s forwards;
@@ -158,76 +186,120 @@
 
 .hero-cta:hover {
   transform: translateY(-3px);
-  box-shadow: 0 10px 36px rgba(138, 96, 32, 0.7);
+  box-shadow: 0 10px 36px rgba(211, 47, 47, 0.4);
 }
 
 /* ──────────────── Keyframes ──────────────── */
 @keyframes rotateCW {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @keyframes rotateCCW {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(-360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(-360deg);
+  }
 }
 
 @keyframes medalPulse {
-  0%, 100% { opacity: 1; }
-  50%       { opacity: 0.7; }
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.7;
+  }
 }
 
 @keyframes centerPop {
-  from { opacity: 0; transform: scale(0.7); }
-  to   { opacity: 1; transform: scale(1); }
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 /* ──────────────── Responsive ──────────────── */
 @media (max-width: 900px) {
   .hero {
     flex-direction: column;
-    padding: 3rem 1.5rem;
+    padding: 6rem 1.5rem 2rem;
     text-align: center;
     gap: 2rem;
   }
+
   .hero-right {
     align-items: center;
     text-align: center;
   }
+
   .zodiac-svg {
-    max-width: 300px;
+    max-width: 460px;
   }
+
   .hero-title {
     font-size: clamp(2rem, 8vw, 3rem);
   }
+
   .active-badge {
-    justify-content: center;
+    position: absolute;
+    top: -1rem;
+    left: -1rem;
+    transform: scale(0.8);
+    transform-origin: top left;
+    margin-top: 0;
   }
 }
 
 @media (max-width: 480px) {
   .hero {
-    padding: 2rem 1rem;
+    padding: 5rem 1rem 2rem;
     gap: 1.5rem;
   }
+
   .zodiac-svg {
-    max-width: 260px;
+    max-width: 360px;
   }
+
   .hero-title {
     font-size: clamp(1.8rem, 9vw, 2.4rem);
   }
+
   .hero-sub {
     font-size: 0.92rem;
     line-height: 1.7;
   }
+
   .hero-cta {
     width: 100%;
     text-align: center;
     padding: 0.85rem 1.5rem;
     font-size: 0.82rem;
   }
+
   .active-badge {
-    padding: 0.5rem 1rem;
-    gap: 0.6rem;
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 0.4rem 0.8rem;
+    gap: 0.5rem;
+    transform: scale(0.7);
+    transform-origin: top left;
+    margin-top: 0;
   }
 }

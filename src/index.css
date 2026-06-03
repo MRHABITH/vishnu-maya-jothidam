@@ -10,13 +10,14 @@
 }
 
 :root {
-  --gold:        #f5b60b;
-  --gold-light:  #fcb502;
-  --gold-dark:   #70551c;
-  --deep:        #0d0a1e;
-  --deep2:       #160f30;
-  --text-light:  #f5f0e8;
-  --text-muted:  #b8a898;
+  --gold:        #d32f2f; /* Red highlight */
+  --gold-light:  #f44336;
+  --gold-dark:   #b71c1c;
+  --deep:        #ffffff; /* White bg */
+  --deep2:       #fcfaf5; /* Off-white */
+  --text-light:  #2d1f11; /* Dark text */
+  --text-muted:  #6b5a45; /* Muted text */
+  --yellow:      #f5b60b; /* True gold/yellow */
   --nav-height:  80px;
 }
 
@@ -26,7 +27,7 @@ html {
 
 body {
   font-family: 'DM Sans', sans-serif;
-  background: radial-gradient(ellipse at top, #1a0a2e 0%, #0d0a1e 60%, #060410 100%);
+  background: var(--deep); /* Light background */
   color: var(--text-light);
   min-height: 100vh;
   overflow-x: hidden;
@@ -52,7 +53,7 @@ html::-webkit-scrollbar {
 input,
 textarea,
 [contenteditable] {
-  caret-color: #c9a84c;
+  caret-color: var(--gold);
   -webkit-user-select: text;
   user-select: text;
 }
@@ -102,7 +103,7 @@ main {
 .section-title {
   font-size: clamp(1.6rem, 4vw, 2.8rem);
   font-weight: 600;
-  background: linear-gradient(135deg, #f7b502 0%, #eea81c 50%, #ffd000 100%);
+  background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 50%, #f5b60b 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -131,8 +132,8 @@ main {
 }
 
 @keyframes pulse-glow {
-  0%, 100% { filter: drop-shadow(0 0 6px rgba(201, 168, 76, 0.5)); }
-  50%      { filter: drop-shadow(0 0 16px rgba(201, 168, 76, 0.9)); }
+  0%, 100% { filter: drop-shadow(0 0 6px rgba(211, 47, 47, 0.3)); }
+  50%      { filter: drop-shadow(0 0 16px rgba(211, 47, 47, 0.6)); }
 }
 
 .reveal {
