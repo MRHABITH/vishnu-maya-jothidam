@@ -18,7 +18,6 @@ const Footer = () => (
       <div className="footer-col footer-address-col">
         <h4 className="footer-col-title">முகவரி</h4>
         <address className="footer-address">
-          <p className="addr-name">ஜோதிடர் சஞ்சய்</p>
           <p className="addr-line">கோயம்புத்தூர், தமிழ்நாடு - 641001</p>
           <p className="addr-line">திருப்பூர், தமிழ்நாடு - 641603</p>
           <div className="addr-contacts">
