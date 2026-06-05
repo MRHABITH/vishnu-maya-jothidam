@@ -1,144 +1,166 @@
-/* ── Services Grid — 3 columns ── */
+/* ============================================================
+   Services.css — Premium Photo Cards
+   Theme: Warm Light with vibrant Saffron / Crimson accents
+   ============================================================ */
+
+/* ── Services Section Background ── */
+.services-section {
+  background: linear-gradient(
+    180deg,
+    var(--bg-ivory, #fdf8f0) 0%,
+    var(--bg-cream, #faf4e8) 100%
+  );
+}
+
+/* ── Grid ── */
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.5rem;
-  margin-top: 3.5rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.2rem;
+  margin-top: 4rem;
 }
 
 /* ── Card shell ── */
 .service-card {
   position: relative;
-  border-radius: 16px;
+  border-radius: 20px;
+  background: #ffffff;
   overflow: hidden;
-  min-height: 320px;
+  display: flex;
+  flex-direction: column;
   cursor: default;
-  border: none;
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.1);
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  border: 1px solid rgba(245, 200, 66, 0.15);
+  box-shadow: 0 10px 30px rgba(44,26,14,0.06),
+              0 2px 8px rgba(44,26,14,0.04);
+  transition: transform 0.4s cubic-bezier(0.22,1,0.36,1),
+              box-shadow 0.4s ease, border-color 0.4s ease;
 }
 
-/* Photo layer */
+/* Photo layer wrapper */
+.service-card-img-wrapper {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  overflow: hidden;
+  border-bottom: 3px solid var(--saffron, #e67e22);
+}
+
 .service-card-bg {
   position: absolute;
   inset: 0;
   background-size: cover;
   background-position: center;
-  transition: transform 0.5s ease;
+  transition: transform 0.6s ease;
   will-change: transform;
 }
 
-/* Dark gradient overlay — bottom-heavy so text is always readable */
-.service-card-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(45, 31, 17, 0.95) 0%,
-    rgba(45, 31, 17, 0.5) 60%,
-    rgba(45, 31, 17, 0.1) 100%
-  );
-  transition: background 0.35s ease;
-}
-
-/* Text content sits above bg + overlay */
+/* Text content */
 .service-card-content {
   position: relative;
-  z-index: 2;
+  padding: 2.2rem 2rem 2.5rem;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  height: 100%;
-  min-height: 320px;
-  padding: 1.8rem 1.6rem;
+  flex-grow: 1;
+  background: linear-gradient(180deg, #ffffff 0%, #faf8f5 100%);
 }
 
-/* Hover: zoom photo, deepen overlay, lift card */
+/* ── Hover effects ── */
 .service-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.25), 0 0 28px rgba(211, 47, 47, 0.15);
+  transform: translateY(-8px);
+  box-shadow: 0 24px 50px rgba(192,57,43,0.12),
+              0 6px 16px rgba(44,26,14,0.08);
+  border-color: rgba(212, 160, 23, 0.4);
 }
 
 .service-card:hover .service-card-bg {
-  transform: scale(1.06);
+  transform: scale(1.1);
 }
 
-.service-card:hover .service-card-overlay {
-  background: linear-gradient(
-    to top,
-    rgba(183, 28, 28, 0.95) 0%,
-    rgba(183, 28, 28, 0.55) 60%,
-    rgba(45, 31, 17, 0.15) 100%
-  );
-}
-
-/* ── Icon ── */
-.service-icon {
-  font-size: 2.2rem;
-  margin-bottom: 0.9rem;
-  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.4));
-  line-height: 1;
+.service-card:hover .service-title {
+  background-position: right center;
 }
 
 /* ── Title ── */
 .service-title {
-  font-size: 1.1rem;
+  font-size: 1.35rem;
   font-weight: 700;
-  line-height: 1.35;
-  color: #ffffff;
-  margin-bottom: 0.75rem;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+  line-height: 1.4;
+  background: linear-gradient(
+    135deg,
+    var(--crimson-dark, #96281b) 0%,
+    var(--crimson, #c0392b) 50%,
+    var(--saffron, #e67e22) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  background-size: 200% auto;
+  transition: background-position 0.4s ease;
+  margin-bottom: 1rem;
+}
+
+.service-title-divider {
+  width: 40px;
+  height: 3px;
+  background: var(--gold, #d4a017);
+  border-radius: 2px;
+  margin-bottom: 1.2rem;
+  transition: width 0.3s ease;
+}
+
+.service-card:hover .service-title-divider {
+  width: 60px;
+  background: var(--saffron, #e67e22);
 }
 
 /* ── Description ── */
 .service-text {
-  font-size: 0.88rem;
-  color: rgba(255, 255, 255, 0.9);
-  line-height: 1.65;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
-  max-height: 0;
-  overflow: hidden;
-  opacity: 0;
-  transition: max-height 0.4s ease, opacity 0.35s ease 0.05s;
+  font-size: 0.95rem;
+  color: var(--text-secondary, #5a3e28);
+  line-height: 1.7;
+  font-weight: 400;
 }
 
-/* Reveal desc on hover */
-.service-card:hover .service-text {
-  max-height: 120px;
-  opacity: 1;
-}
-
-/* ── Gold accent bar at card bottom on hover ── */
+/* ── Accent bar bottom ── */
 .service-card::after {
   content: '';
   position: absolute;
   bottom: 0;
   left: 0;
-  width: 0%;
-  height: 2px;
-  background: linear-gradient(90deg, #d32f2f, #f5b60b, #d32f2f);
-  transition: width 0.4s ease;
-}
-
-.service-card:hover::after {
   width: 100%;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--crimson, #c0392b),
+    var(--saffron, #e67e22),
+    var(--gold-light, #f5c842),
+    var(--saffron, #e67e22),
+    var(--crimson, #c0392b)
+  );
+  border-radius: 0 0 20px 20px;
 }
 
 /* ── Responsive ── */
 @media (max-width: 1100px) {
   .services-grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 640px) {
   .services-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.2rem;
+    grid-template-columns: 1fr;
+    gap: 2rem;
   }
-  .service-card,
+  .service-card-img-wrapper {
+    height: 220px;
+  }
   .service-card-content {
-    min-height: 280px;
+    padding: 1.8rem 1.5rem 2.2rem;
+  }
+  .service-title {
+    font-size: 1.25rem;
   }
 }
 
@@ -149,12 +171,11 @@
   }
   .service-card,
   .service-card-content {
-    min-height: 240px;
+    min-height: 250px;
   }
   .service-title {
     font-size: 1rem;
   }
-  /* Always show desc on mobile (no hover) */
   .service-text {
     max-height: 120px;
     opacity: 1;

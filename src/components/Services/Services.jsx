@@ -59,8 +59,8 @@ const Services = () => {
         <h2 className="section-title reveal" style={{ transitionDelay: '0.1s' }}>சேவைகள்</h2>
         <div className="section-divider reveal" style={{ transitionDelay: '0.2s' }}></div>
         <p className="section-desc reveal" style={{ transitionDelay: '0.3s' }}>
-          பாரம்பரியத்தின் வேர்களைக் கொண்ட உண்மையான வேத ஜோதிட சேவைகள்,<br />
-          வாழ்க்கையின் ஒவ்வொரு கட்டத்திற்கும் தெளிவு, வழிகாட்டுதல் மற்றும்<br />
+          பாரம்பரியத்தின் வேர்களைக் கொண்ட உண்மையான வேத ஜோதிட சேவைகள்,
+          வாழ்க்கையின் ஒவ்வொரு கட்டத்திற்கும் தெளிவு, வழிகாட்டுதல் மற்றும்
           ஆன்மீக சிகிச்சை அளிக்கிறது.
         </p>
 
@@ -71,20 +71,21 @@ const Services = () => {
               key={service.id}
               style={{ transitionDelay: `${0.1 * (index + 4)}s` }}
             >
-              {/* Background photo */}
-              <div
-                className="service-card-bg"
-                style={{ backgroundImage: `url(${service.img})` }}
-              />
-              {/* Dark gradient overlay */}
-              <div className="service-card-overlay" />
-              {/* Content */}
+              {/* Image Header */}
+              <div className="service-card-img-wrapper">
+                <div
+                  className="service-card-bg"
+                  style={{ backgroundImage: `url(${service.img})` }}
+                />
+              </div>
+              {/* Text Content Below Image */}
               <div className="service-card-content">
                 <h3 className="service-title">
                   {service.title.split('\n').map((line, i) => (
                     <span key={i}>{line}{i < service.title.split('\n').length - 1 && <br />}</span>
                   ))}
                 </h3>
+                <div className="service-title-divider"></div>
                 <p className="service-text">{service.desc}</p>
               </div>
             </div>

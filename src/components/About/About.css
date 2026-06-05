@@ -1,8 +1,24 @@
+/* ============================================================
+   About.css — Premium About Section
+   Theme: Warm Ivory, Crimson stats, animated mandala
+   ============================================================ */
+
+/* ── Section background override ── */
+#about.section {
+  background: linear-gradient(
+    160deg,
+    var(--bg-pearl, #fff9f2) 0%,
+    var(--bg-cream, #faf4e8) 60%,
+    rgba(230,126,34,0.06) 100%
+  );
+}
+
+/* ── Inner layout ── */
 .about-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 4rem;
+  gap: 4.5rem;
   max-width: 1100px;
 }
 
@@ -10,6 +26,7 @@
   flex: 1;
   display: flex;
   justify-content: center;
+  position: relative;
 }
 
 .about-content {
@@ -24,17 +41,24 @@
   margin-left: 0;
 }
 
+/* ── Mandala visual ── */
 .mandala-container {
   position: relative;
   width: 100%;
-  max-width: 350px;
+  max-width: 360px;
   aspect-ratio: 1;
 }
 
 .mandala-svg {
   width: 100%;
   height: 100%;
-  animation: rotateSlow 40s linear infinite;
+  animation: rotateSlow 45s linear infinite;
+  filter: drop-shadow(0 0 20px rgba(212,160,23,0.25));
+}
+
+.mandala-spin-slow {
+  transform-origin: 80px 80px;
+  animation: rotateSlowReverse 60s linear infinite;
 }
 
 .mandala-glow {
@@ -42,74 +66,116 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 50%;
-  height: 50%;
-  background: radial-gradient(circle, rgba(245, 182, 11, 0.2) 0%, transparent 70%);
-  filter: blur(20px);
+  width: 60%;
+  height: 60%;
+  background: radial-gradient(
+    circle,
+    rgba(230,126,34,0.25) 0%,
+    rgba(192,57,43,0.12) 40%,
+    transparent 70%
+  );
+  filter: blur(22px);
   z-index: -1;
-  animation: pulse-glow 4s ease-in-out infinite;
+  animation: glowPulse 4s ease-in-out infinite;
 }
 
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.7; transform: translate(-50%, -50%) scale(1); }
+  50%       { opacity: 1;   transform: translate(-50%, -50%) scale(1.12); }
+}
+
+/* ── Body text ── */
+.about-content .section-desc {
+  text-align: left;
+  color: var(--text-secondary, #5a3e28);
+  line-height: 1.9;
+}
+
+/* ── Stats strip ── */
 .about-stats {
   display: flex;
   gap: 2.5rem;
-  margin-top: 2.5rem;
+  margin-top: 2.8rem;
   padding-top: 2rem;
-  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  border-top: 1px solid rgba(212,160,23,0.22);
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
 }
 
 .stat-num {
   display: block;
-  font-size: 2.2rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 2.4rem;
   font-weight: 700;
-  color: #d32f2f;
+  background: linear-gradient(
+    135deg,
+    var(--crimson, #c0392b) 0%,
+    var(--saffron, #e67e22) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
   line-height: 1.1;
   margin-bottom: 0.3rem;
 }
 
 .stat-label {
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--text-muted);
+  letter-spacing: 0.12em;
+  color: var(--text-muted, #8b6545);
+  font-weight: 500;
 }
 
 @keyframes rotateSlow {
   from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  to   { transform: rotate(360deg); }
 }
 
+@keyframes rotateSlowReverse {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(-360deg); }
+}
+
+/* ── Responsive ── */
 @media (max-width: 850px) {
   .about-inner {
     flex-direction: column;
     text-align: center;
-    gap: 2rem;
+    gap: 2.5rem;
   }
-  
+
   .text-left {
     text-align: center;
   }
-  
+
   .section-divider.left {
     margin: 0 auto 1.4rem;
   }
-  
+
   .about-stats {
     justify-content: center;
   }
 
+  .about-content .section-desc {
+    text-align: center;
+  }
+
   .mandala-container {
-    max-width: 260px;
+    max-width: 270px;
   }
 }
 
 @media (max-width: 480px) {
   .about-inner {
-    gap: 1.5rem;
+    gap: 1.8rem;
   }
 
   .mandala-container {
-    max-width: 200px;
+    max-width: 210px;
   }
 
   .about-stats {
@@ -118,10 +184,10 @@
   }
 
   .stat-num {
-    font-size: 1.8rem;
+    font-size: 2rem;
   }
 
   .stat-label {
-    font-size: 0.78rem;
+    font-size: 0.75rem;
   }
 }

@@ -6,12 +6,47 @@ const About = () => {
       <div className="section-inner about-inner">
         <div className="about-visual reveal">
           <div className="mandala-container">
-            <svg viewBox="0 0 100 100" className="mandala-svg">
-              <circle cx="50" cy="50" r="48" stroke="rgba(211, 47, 47, 0.3)" strokeWidth="0.5" fill="none" />
-              <circle cx="50" cy="50" r="40" stroke="rgba(211, 47, 47, 0.5)" strokeWidth="0.5" fill="none" strokeDasharray="2 2" />
-              <circle cx="50" cy="50" r="30" stroke="rgba(211, 47, 47, 0.8)" strokeWidth="1" fill="none" />
-              <path d="M50 20 L50 80 M20 50 L80 50 M28.7 28.7 L71.3 71.3 M28.7 71.3 L71.3 28.7" stroke="rgba(211, 47, 47, 0.4)" strokeWidth="0.5" />
-              <circle cx="50" cy="50" r="4" fill="var(--gold)" />
+            <svg viewBox="0 0 160 160" className="mandala-svg">
+              <defs>
+                <radialGradient id="centerGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stopColor="#f5b60b" stopOpacity="0.6" />
+                  <stop offset="100%" stopColor="#f5b60b" stopOpacity="0" />
+                </radialGradient>
+              </defs>
+
+              <g className="mandala-spin-slow">
+                {/* Outer dashed ring */}
+                <circle cx="80" cy="80" r="75" stroke="rgba(211, 47, 47, 0.3)" strokeWidth="1" fill="none" strokeDasharray="4 6" />
+                {/* Outer solid ring */}
+                <circle cx="80" cy="80" r="68" stroke="rgba(211, 47, 47, 0.25)" strokeWidth="0.5" fill="none" />
+                
+                {/* 8-Point Star - 2 intersecting squares */}
+                <g stroke="rgba(211, 47, 47, 0.4)" strokeWidth="0.8" fill="none">
+                  <rect x="36" y="36" width="88" height="88" transform="rotate(0, 80, 80)" />
+                  <rect x="36" y="36" width="88" height="88" transform="rotate(45, 80, 80)" />
+                </g>
+
+                {/* Inner ring connecting star intersections */}
+                <circle cx="80" cy="80" r="44" stroke="rgba(211, 47, 47, 0.4)" strokeWidth="0.8" fill="none" />
+                <circle cx="80" cy="80" r="38" stroke="rgba(211, 47, 47, 0.6)" strokeWidth="1" fill="none" strokeDasharray="2 4" />
+
+                {/* Center 12 radiating lines (12 zodiacs) */}
+                <g stroke="rgba(211, 47, 47, 0.5)" strokeWidth="0.8">
+                  {[0,30,60,90,120,150,180,210,240,270,300,330].map(deg => (
+                    <line key={deg} x1="80" y1="80" x2="80" y2="44" transform={`rotate(${deg}, 80, 80)`} />
+                  ))}
+                </g>
+                
+                {/* Center dot elements */}
+                <circle cx="80" cy="80" r="20" fill="url(#centerGlow)" />
+                <circle cx="80" cy="80" r="10" stroke="rgba(211, 47, 47, 0.7)" strokeWidth="1" fill="none" />
+                <circle cx="80" cy="80" r="4" fill="#e67e22" />
+                
+                {/* Outer orbital dots */}
+                {[0, 45, 90, 135, 180, 225, 270, 315].map(deg => (
+                  <circle key={`dot-${deg}`} cx="80" cy="5" r="2.5" fill="#c0392b" transform={`rotate(${deg}, 80, 80)`} />
+                ))}
+              </g>
             </svg>
             <div className="mandala-glow"></div>
           </div>

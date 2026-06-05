@@ -16,7 +16,7 @@ function App() {
     // Global Starfield Canvas Logic
     const canvas = document.getElementById('global-stars');
     if (!canvas) return;
-    
+
     const ctx = canvas.getContext('2d');
     let stars = [];
     let animationFrameId;

@@ -1,22 +1,81 @@
-/* ---------- Navbar Wrapper ---------- */
+/* ============================================================
+   NAVBAR — Premium Redesign (Deep Maroon ➜ Gold Gradient)
+   ============================================================ */
+
+/* ---------- CSS Variables (Navbar-scoped) ---------- */
+:root {
+  --nb-bg-start:   #1a0a00;          /* Very dark maroon */
+  --nb-bg-mid:     #3b0e0e;          /* Deep crimson */
+  --nb-bg-end:     #2c1500;          /* Rich mahogany */
+  --nb-gold:       #f5c842;          /* Bright gold */
+  --nb-gold-light: #ffe083;          /* Pale gold */
+  --nb-gold-dark:  #c9a82c;          /* Warm amber */
+  --nb-white:      rgba(255,255,255,0.92);
+  --nb-white-dim:  rgba(255,255,255,0.55);
+  --nb-border:     rgba(245,200,66,0.25);
+  --nb-glow:       rgba(245,200,66,0.40);
+  --nb-shadow:     0 8px 40px rgba(0,0,0,0.55);
+}
+
+/* ---------- Wrapper ---------- */
 .navbar {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  height: var(--nav-height);
+  height: var(--nav-height, 70px);
   z-index: 1000;
-  background: rgba(255, 255, 255, 0.4);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-  transition: background 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+
+  /* Default (top of page): fully opaque dark maroon */
+  background: linear-gradient(
+    110deg,
+    rgba(26, 10, 0, 1.00)   0%,
+    rgba(59, 14, 14, 1.00) 50%,
+    rgba(44, 21, 0, 1.00)  100%
+  );
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+
+  border-bottom: 1px solid var(--nb-border);
+  box-shadow: 0 2px 24px rgba(0, 0, 0, 0.45),
+              inset 0 1px 0 rgba(245, 200, 66, 0.14);
+
+  transition: background 0.5s ease, box-shadow 0.5s ease,
+              border-color 0.5s ease, backdrop-filter 0.5s ease;
 }
 
+/* Subtle top accent line */
+.navbar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2.5px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--nb-gold-dark) 20%,
+    var(--nb-gold)      50%,
+    var(--nb-gold-dark) 80%,
+    transparent 100%
+  );
+  opacity: 0.9;
+}
+
+/* Scrolled — semi-transparent dark (same dark hues, frosted glass) */
 .navbar.scrolled {
-  background: #ffffff;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-  border-bottom-color: transparent;
+  background: linear-gradient(
+    110deg,
+    rgba(26, 10, 0, 0.60)  0%,
+    rgba(59, 14, 14, 0.55) 50%,
+    rgba(44, 21, 0, 0.60)  100%
+  );
+  backdrop-filter: blur(24px) saturate(1.8);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8);
+  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.35),
+              inset 0 1px 0 rgba(245, 200, 66, 0.10);
+  border-bottom-color: rgba(245, 200, 66, 0.18);
 }
 
 /* ---------- Inner Container ---------- */
@@ -30,29 +89,47 @@
   padding: 0 2rem;
 }
 
-/* ---------- Brand / Logo (Left) ---------- */
+/* ---------- Brand / Logo ---------- */
 .navbar-brand {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.65rem;
   text-decoration: none;
   flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.navbar-brand:hover {
+  transform: scale(1.03);
 }
 
 .navbar-logo-img {
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   object-fit: contain;
   border-radius: 50%;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border: 2px solid var(--nb-gold-dark);
+  box-shadow: 0 0 14px var(--nb-glow),
+              0 2px 6px rgba(0, 0, 0, 0.4);
+  transition: box-shadow 0.3s ease;
+}
+
+.navbar-brand:hover .navbar-logo-img {
+  box-shadow: 0 0 22px var(--nb-glow),
+              0 4px 12px rgba(0, 0, 0, 0.5);
 }
 
 .brand-name {
   font-family: 'DM Sans', sans-serif;
-  font-size: 1.25rem;
+  font-size: 1.28rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 50%, var(--yellow) 100%);
+  letter-spacing: 0.07em;
+  background: linear-gradient(
+    130deg,
+    var(--nb-gold-light) 0%,
+    var(--nb-gold)       45%,
+    var(--nb-gold-dark)  100%
+  );
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -61,15 +138,15 @@
 }
 
 .navbar-brand:hover .brand-name {
-  opacity: 0.85;
+  opacity: 0.88;
 }
 
-/* ---------- Nav Links (Right) ---------- */
+/* ---------- Nav Links ---------- */
 .navbar-nav {
   display: flex;
   align-items: center;
   list-style: none;
-  gap: 0.25rem;
+  gap: 0.15rem;
 }
 
 .nav-item {
@@ -79,36 +156,48 @@
 .nav-link {
   display: inline-block;
   font-family: 'DM Sans', sans-serif;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   font-weight: 500;
-  letter-spacing: 0.08em;
-  color: var(--text-primary, #2d1f11);
+  letter-spacing: 0.06em;
+  color: var(--nb-white);
   text-decoration: none;
-  padding: 0.5rem 1rem;
-  border-radius: 6px;
-  transition: color 0.3s ease, background 0.3s ease;
+  padding: 0.5rem 1.05rem;
+  border-radius: 8px;
+  transition: color 0.3s ease, background 0.3s ease, transform 0.2s ease;
   position: relative;
   overflow: hidden;
 }
 
-/* Gold underline animation */
+/* Shimmering underline */
 .nav-link::after {
   content: '';
   position: absolute;
-  bottom: 4px;
+  bottom: 5px;
   left: 50%;
   transform: translateX(-50%) scaleX(0);
-  width: 60%;
-  height: 1.5px;
-  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  width: 55%;
+  height: 1.8px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--nb-gold),
+    var(--nb-gold-light),
+    var(--nb-gold),
+    transparent
+  );
   border-radius: 2px;
-  transition: transform 0.3s ease;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.nav-link:hover,
+.nav-link:hover {
+  color: var(--nb-gold-light);
+  background: rgba(245, 200, 66, 0.08);
+  transform: translateY(-1px);
+}
+
 .nav-link.active {
-  color: var(--gold-dark);
-  background: rgba(211, 47, 47, 0.05);
+  color: var(--nb-gold);
+  background: rgba(245, 200, 66, 0.10);
 }
 
 .nav-link:hover::after,
@@ -116,15 +205,22 @@
   transform: translateX(-50%) scaleX(1);
 }
 
-/* ---------- Contact Us — Special Button ---------- */
+/* ---------- Contact Button ---------- */
 .nav-link.contact-btn {
-  color: #ffffff;
-  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  color: #1a0a00;
+  background: linear-gradient(
+    135deg,
+    var(--nb-gold-light) 0%,
+    var(--nb-gold)       55%,
+    var(--nb-gold-dark)  100%
+  );
   border-radius: 30px;
-  padding: 0.45rem 1.2rem;
-  font-weight: 600;
-  box-shadow: 0 2px 16px rgba(201, 168, 76, 0.35);
-  transition: transform 0.2s ease, box-shadow 0.3s ease, opacity 0.3s;
+  padding: 0.45rem 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  box-shadow: 0 3px 18px rgba(245, 200, 66, 0.45),
+              inset 0 1px 0 rgba(255,255,255,0.25);
+  transition: transform 0.25s ease, box-shadow 0.3s ease, filter 0.3s ease;
 }
 
 .nav-link.contact-btn::after {
@@ -132,14 +228,23 @@
 }
 
 .nav-link.contact-btn:hover {
-  color: #ffffff;
-  background: linear-gradient(135deg, var(--gold-light), var(--gold));
-  transform: translateY(-2px);
-  box-shadow: 0 6px 24px rgba(201, 168, 76, 0.55);
-  opacity: 0.9;
+  color: #1a0a00;
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 8px 28px rgba(245, 200, 66, 0.65);
+  filter: brightness(1.08);
 }
 
-/* ---------- Hamburger (Mobile) ---------- */
+.nav-link.contact-btn.active {
+  background: linear-gradient(
+    135deg,
+    var(--nb-gold-light) 0%,
+    var(--nb-gold)       55%,
+    var(--nb-gold-dark)  100%
+  );
+  color: #1a0a00;
+}
+
+/* ---------- Hamburger ---------- */
 .hamburger {
   display: none;
   flex-direction: column;
@@ -148,20 +253,27 @@
   cursor: pointer;
   background: none;
   border: none;
-  padding: 4px;
+  padding: 6px;
+  border-radius: 6px;
+  transition: background 0.3s;
+}
+
+.hamburger:hover {
+  background: rgba(245, 200, 66, 0.1);
 }
 
 .hamburger span {
   display: block;
-  width: 26px;
-  height: 2px;
-  background: var(--gold);
+  width: 25px;
+  height: 2.5px;
+  background: var(--nb-gold);
   border-radius: 2px;
-  transition: transform 0.35s ease, opacity 0.35s ease;
+  transition: transform 0.35s ease, opacity 0.35s ease, background 0.3s;
+  box-shadow: 0 0 6px rgba(245, 200, 66, 0.5);
 }
 
 .hamburger.open span:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
+  transform: translateY(7.5px) rotate(45deg);
 }
 
 .hamburger.open span:nth-child(2) {
@@ -169,59 +281,64 @@
 }
 
 .hamburger.open span:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
+  transform: translateY(-7.5px) rotate(-45deg);
 }
 
-/* ---------- Mobile Menu ---------- */
+/* ==========================================================
+   MOBILE — ≤ 768px
+   ========================================================== */
 @media (max-width: 768px) {
   .hamburger {
     display: flex;
   }
 
-  /* Force gold/red color on hamburger bars */
   .hamburger span {
-    background: #d32f2f !important;
-    background-color: #d32f2f !important;
+    background: var(--nb-gold) !important;
+    box-shadow: 0 0 8px rgba(245, 200, 66, 0.55);
   }
 
-  /* Force brand gradient text on mobile webkit */
   .brand-name {
-    color: #d32f2f;
-    background: linear-gradient(135deg, #f44336 0%, #d32f2f 50%, #f5b60b 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    font-size: 1.1rem;
   }
 
-  /* ── Mobile dropdown panel ── */
+  /* ── Dropdown panel ── */
   .navbar-nav {
     position: fixed;
-    top: var(--nav-height);
+    top: var(--nav-height, 70px);
     left: 0;
     width: 100%;
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    /* Solid light background — critical for visibility */
-    background: rgba(255, 255, 255, 0.98);
-    border-top: 1px solid rgba(0, 0, 0, 0.05);
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
-    padding: 0.5rem 1.5rem 1.5rem;
+
+    /* Deep dark panel with gold shimmer */
+    background: linear-gradient(
+      160deg,
+      rgba(26, 10, 0, 0.98)  0%,
+      rgba(59, 14, 14, 0.98) 60%,
+      rgba(44, 21, 0, 0.98)  100%
+    );
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid var(--nb-border);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    padding: 0 1.5rem;
     z-index: 999;
+
     /* Hidden state */
     max-height: 0;
     overflow: hidden;
     opacity: 0;
     pointer-events: none;
     transition:
-      max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+      max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1),
       opacity 0.3s ease,
       padding 0.3s ease;
   }
 
-  /* Open state — dropdown visible */
+  /* Open state */
   .navbar-nav.open {
-    max-height: 400px;
+    max-height: 420px;
     opacity: 1;
     pointer-events: all;
     padding: 0.75rem 1.5rem 1.5rem;
@@ -229,23 +346,33 @@
 
   .nav-link {
     font-size: 1rem;
-    padding: 0.85rem 0.5rem;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-    color: #2d1f11;
+    padding: 0.88rem 0.5rem;
+    border-bottom: 1px solid rgba(245, 200, 66, 0.1);
+    color: var(--nb-white);
+    transform: none;
+  }
+
+  .nav-link::after {
+    display: none;
   }
 
   .nav-link:hover,
   .nav-link.active {
-    color: #b71c1c;
-    background: rgba(211, 47, 47, 0.05);
-    border-radius: 6px;
+    color: var(--nb-gold);
+    background: rgba(245, 200, 66, 0.07);
+    border-radius: 8px;
   }
 
   .nav-link.contact-btn {
-    margin-top: 0.75rem;
+    margin-top: 0.8rem;
     text-align: center;
     border-bottom: none;
-    color: #ffffff;
+    color: #1a0a00;
     border-radius: 30px;
+    box-shadow: 0 4px 20px rgba(245, 200, 66, 0.45);
+  }
+
+  .nav-link.contact-btn:hover {
+    transform: none;
   }
 }

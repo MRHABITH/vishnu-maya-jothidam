@@ -187,6 +187,7 @@ const WhyChooseUs = () => (
               <h3 className="wcu-card-title">{r.title}</h3>
               <p className="wcu-card-desc">{r.desc}</p>
             </div>
+            <span className="bottom-accent"></span>
           </div>
         ))}
       </div>
