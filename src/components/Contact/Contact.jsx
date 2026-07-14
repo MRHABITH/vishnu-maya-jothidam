@@ -56,8 +56,8 @@ const Contact = () => {
               <a href="tel:+918428933666" className="cv-badge">
                 <span className="cv-badge-icon"></span>+91 84289 33666
               </a>
-              <a href="mailto:sanjais006@gmail.com" className="cv-badge">
-                <span className="cv-badge-icon"></span>sanjais006@gmail.com
+              <a href="mailto:vastuastro666@gmail.com" className="cv-badge">
+                <span className="cv-badge-icon"></span>vastuastro666@gmail.com
               </a>
               <div className="cv-badge cv-badge--loc">
                 <span className="cv-badge-icon"></span>கோயம்புத்தூர், தமிழ்நாடு - 641001

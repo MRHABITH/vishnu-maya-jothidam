@@ -2,22 +2,48 @@ import { useState, useEffect } from 'react';
 import './Hero.css';
 
 // Inline SVG zodiac glyphs — gold on dark, no external dependency, instant load
-const makeSVG = (path) =>
-  `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' width='100' height='100'><circle cx='50' cy='50' r='48' fill='%23ffffff' stroke='%23d32f2f' stroke-width='2'/><g fill='none' stroke='%23d32f2f' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'>${path}</g></svg>`;
+const makeSVG = (path, extra = '') => {
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' width='120' height='120'>` +
+    `<defs>` +
+      `<radialGradient id='bgGrad2' cx='50%' cy='50%' r='50%'>` +
+        `<stop offset='0%' stop-color='#d32f2f'/>` +
+        `<stop offset='65%' stop-color='#8c1010'/>` +
+        `<stop offset='100%' stop-color='#3a0404'/>` +
+      `</radialGradient>` +
+    `</defs>` +
+    `<circle cx='60' cy='60' r='57' fill='url(#bgGrad2)' stroke='#f5c842' stroke-width='2.2'/>` +
+    `<circle cx='60' cy='60' r='52' fill='none' stroke='#faecc8' stroke-width='0.7' stroke-dasharray='3 2' opacity='0.65'/>` +
+    `<circle cx='60' cy='60' r='59' fill='none' stroke='#e67e22' stroke-width='0.6' opacity='0.4'/>` +
+    `<g fill='#faecc8' opacity='0.55'>` +
+      `<circle cx='32' cy='38' r='1.2'/>` +
+      `<circle cx='88' cy='38' r='1.2'/>` +
+      `<circle cx='38' cy='82' r='0.8'/>` +
+      `<circle cx='82' cy='82' r='1.5'/>` +
+      `<path d='M24 60 L26 62 L24 64 L22 62 Z'/>` +
+      `<path d='M96 60 L98 62 L96 64 L94 62 Z'/>` +
+    `</g>` +
+    `<path d='M32 38 L24 60 M88 38 L96 60 M38 82 L24 60 M82 82 L96 60' stroke='#faecc8' stroke-width='0.4' opacity='0.25' fill='none'/>` +
+    `<path d='M60 22 C39 22 22 39 22 60 C22 81 39 98 60 98 C48 98 38 88 38 60 C38 32 48 22 60 22' fill='#faecc8' opacity='0.08'/>` +
+    extra +
+    `<g fill='none' stroke='#f5c842' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'><path d='${path}'/></g>` +
+    `<g fill='none' stroke='#ffffff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' opacity='0.95'><path d='${path}'/></g>` +
+    `</svg>`;
+  return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+};
 
 const SIGNS = [
-  { name: 'மேஷம்',       img: makeSVG("<path d='M50 70 Q50 35 35 25 M50 70 Q50 35 65 25 M42 45 Q50 38 58 45'/>"),                                desc: 'ஆடு',      dates: 'மார்ச் 21 – ஏப்ரல் 19' },
-  { name: 'ரிஷபம்',      img: makeSVG("<circle cx='50' cy='58' r='20'/><path d='M30 58 Q30 30 50 30 Q70 30 70 58'/>"),                          desc: 'காளை',     dates: 'ஏப்ரல் 20 – மே 20' },
-  { name: 'மிதுனம்',      img: makeSVG("<line x1='35' y1='25' x2='35' y2='75'/><line x1='65' y1='25' x2='65' y2='75'/><line x1='35' y1='25' x2='65' y2='25'/><line x1='35' y1='75' x2='65' y2='75'/><line x1='35' y1='50' x2='65' y2='50'/>"), desc: 'இரட்டையர்',  dates: 'மே 21 – ஜூன் 20' },
-  { name: 'கடகம்',      img: makeSVG("<path d='M30 45 Q30 30 50 30 Q70 30 70 45'/><path d='M30 55 Q30 70 50 70 Q70 70 70 55'/><circle cx='25' cy='50' r='5'/><circle cx='75' cy='50' r='5'/>"), desc: 'நண்டு', dates: 'ஜூன் 21 – ஜூலை 22' },
-  { name: 'சிம்மம்',         img: makeSVG("<circle cx='42' cy='55' r='18'/><path d='M60 55 Q72 55 72 43 Q72 28 55 28 Q42 28 42 37'/>"),              desc: 'சிங்கம்',     dates: 'ஜூலை 23 – ஆகஸ்ட் 22' },
-  { name: 'கன்னி',       img: makeSVG("<path d='M30 30 L30 70'/><path d='M30 50 Q30 35 50 35 Q65 35 65 50 L65 70'/><path d='M65 68 Q72 68 72 62 Q72 54 65 54'/>"), desc: 'கன்னி', dates: 'ஆகஸ்ட் 23 – செப்டம்பர் 22' },
-  { name: 'துலாம்',       img: makeSVG("<line x1='28' y1='60' x2='72' y2='60'/><path d='M38 60 Q38 42 50 42 Q62 42 62 60'/><line x1='28' y1='70' x2='72' y2='70'/>"), desc: 'தராசு', dates: 'செப்டம்பர் 23 – அக்டோபர் 22' },
-  { name: 'விருச்சிகம்',     img: makeSVG("<path d='M30 30 L30 60 Q30 72 42 72 L55 72'/><line x1='30' y1='50' x2='50' y2='50'/><path d='M50 50 L50 30'/><path d='M55 68 L63 74 L59 64'/>"), desc: 'தேள்', dates: 'அக்டோபர் 23 – நவம்பர் 21' },
-  { name: 'தனுசு', img: makeSVG("<line x1='30' y1='70' x2='70' y2='30'/><path d='M55 30 L70 30 L70 45'/><line x1='28' y1='72' x2='42' y2='58'/>"), desc: 'வில்லாளி', dates: 'நவம்பர் 22 – டிசம்பர் 21' },
-  { name: 'மகரம்',   img: makeSVG("<path d='M28 35 Q28 55 42 55'/><path d='M42 35 Q42 55 50 60 Q60 70 72 60 Q80 50 72 42 Q64 32 55 42 Q48 52 55 60'/>"), desc: 'கடல் ஆடு', dates: 'டிசம்பர் 22 – ஜனவரி 19' },
-  { name: 'கும்பம்',    img: makeSVG("<path d='M25 42 Q35 35 45 42 Q55 49 65 42 Q75 35 75 42'/><path d='M25 58 Q35 51 45 58 Q55 65 65 58 Q75 51 75 58'/>"), desc: 'நீர் சுமப்பவர்', dates: 'ஜனவரி 20 – பிப்ரவரி 18' },
-  { name: 'மீனம்',      img: makeSVG("<path d='M38 25 Q25 50 38 75'/><path d='M62 25 Q75 50 62 75'/><line x1='32' y1='50' x2='68' y2='50'/>"),            desc: 'மீன்',     dates: 'பிப்ரவரி 19 – மார்ச் 20' },
+  { name: 'மேஷம்',       img: makeSVG("M60 85 V52 C60 40 40 40 40 52 C40 62 52 62 55 56 M60 52 C60 40 80 40 80 52 C80 62 68 62 65 56"), desc: 'ஆடு',      dates: 'மார்ச் 21 – ஏப்ரல் 19' },
+  { name: 'ரிஷபம்',      img: makeSVG("M60 52 A 16 16 0 1 1 59.9 52 M36 40 C44 56 76 56 84 40"), desc: 'காளை',     dates: 'ஏப்ரல் 20 – மே 20' },
+  { name: 'மிதுனம்',      img: makeSVG("M45 36 V84 M75 36 V84 M36 34 Q60 22 84 34 M36 86 Q60 98 84 86 M45 60 H75"), desc: 'இரட்டையர்',  dates: 'மே 21 – ஜூன் 20' },
+  { name: 'கடகம்',      img: makeSVG("M42 48 A 8 8 0 1 1 42 32 C60 32 82 32 82 52 M78 72 A 8 8 0 1 1 78 88 C60 88 38 88 38 68"), desc: 'நண்டு', dates: 'ஜூன் 21 – ஜூலை 22' },
+  { name: 'சிம்மம்',         img: makeSVG("M40 72 A 8 8 0 1 1 40 56 C48 56 52 32 64 32 C76 32 78 48 74 62 C70 72 74 84 84 80"), desc: 'சிங்கம்',     dates: 'ஜூலை 23 – ஆகஸ்ட் 22' },
+  { name: 'கன்னி',       img: makeSVG("M35 36 V76 M35 50 C35 38 48 38 48 76 M48 50 C48 38 61 38 61 72 C61 84 75 88 75 74 C75 62 63 60 61 72"), desc: 'கன்னி', dates: 'ஆகஸ்ட் 23 – செப்டம்பர் 22' },
+  { name: 'துலாம்',       img: makeSVG("M32 78 H88 M32 60 H46 A 14 14 0 1 1 74 60 H88", "<circle cx='60' cy='46' r='2.5' fill='#f5c842'/><circle cx='60' cy='46' r='0.8' fill='#ffffff'/>"), desc: 'தராசு', dates: 'செப்டம்பர் 23 – அக்டோபர் 22' },
+  { name: 'விருச்சிகம்',     img: makeSVG("M35 36 V76 M35 50 C35 38 48 38 48 76 M48 50 C48 38 61 38 61 70 C61 82 72 82 78 76 L86 68 M86 68 H74 M86 68 V80"), desc: 'தேள்', dates: 'அக்டோபர் 23 – நவம்பர் 21' },
+  { name: 'தனுசு',        img: makeSVG("M35 85 L85 35 M85 35 H63 M85 35 V57 M42 66 L58 82"), desc: 'வில்லாளி', dates: 'நவம்பர் 22 – டிசம்பர் 21' },
+  { name: 'மகரம்',       img: makeSVG("M34 38 L44 72 L54 44 C58 36 68 36 72 48 C76 60 62 82 72 82 C80 82 86 70 82 60 C78 50 68 56 68 68"), desc: 'கடல் ஆடு', dates: 'டிசம்பர் 22 – ஜனவரி 19' },
+  { name: 'கும்பம்',      img: makeSVG("M30 48 Q40 36 50 48 T70 48 T90 48 M30 70 Q40 58 50 70 T70 70 T90 70"), desc: 'நீர் சுமப்பவர்', dates: 'ஜனவரி 20 – பிப்ரவரி 18' },
+  { name: 'மீனம்',       img: makeSVG("M42 32 Q28 60 42 88 M78 32 Q92 60 78 88 M34 60 H86"), desc: 'மீன்',     dates: 'பிப்ரவரி 19 – மார்ச் 20' },
 ];
 
 function ZodiacWheel({ activeIndex }) {
@@ -44,7 +70,7 @@ function ZodiacWheel({ activeIndex }) {
           <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
         </filter>
         <clipPath id="medalClip">
-          <circle cx="0" cy="0" r="24" />
+          <circle cx="0" cy="0" r="28" />
         </clipPath>
         <clipPath id="centerClip">
           <circle cx={cx} cy={cy - 15} r="38" />
@@ -105,7 +131,7 @@ function ZodiacWheel({ activeIndex }) {
                   className={isActive ? 'medallion-active' : ''}
                 />
                 {/* Image counter-rotates around its local 0,0 center perfectly */}
-                <image href={sign.img} x="-24" y="-24" width="48" height="48"
+                <image href={sign.img} x="-28" y="-28" width="56" height="56"
                   className="medallion-symbol"
                   preserveAspectRatio="xMidYMid slice"
                   clipPath="url(#medalClip)"
